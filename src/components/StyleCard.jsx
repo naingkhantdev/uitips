@@ -1,10 +1,5 @@
 import Swatch from "./Swatch.jsx";
 
-/**
- * Neumorphic tile with the specimen carved into its face. The card is a
- * real <button>, so the press state does double duty: neumorphism's
- * inverted extrusion *is* the active affordance.
- */
 export default function StyleCard({ style, lang, cue, onOpen }) {
   const my = lang === "my";
 
@@ -12,13 +7,10 @@ export default function StyleCard({ style, lang, cue, onOpen }) {
     <button
       type="button"
       onClick={onOpen}
-      className="nm-raise nm-lift group flex w-full flex-col p-3 text-left"
+      className="nm-raise nm-lift group flex w-full cursor-pointer flex-col p-3 text-left"
     >
-      {/* The swatch sits in a sunk frame — carved out of the tile, not
-          pasted onto it. The hairline is the modernist half of the joint. */}
-      <div className="relative overflow-hidden rounded-[12px] shadow-[inset_0_0_0_1px_var(--nm-rule)]">
+      <div className="w-full overflow-hidden rounded-[9px]">
         <Swatch style={style} />
-        <span className="pointer-events-none absolute inset-0 rounded-[12px] shadow-[inset_3px_3px_8px_rgba(0,0,0,.16)]" />
       </div>
 
       <div className="flex flex-1 flex-col gap-2 px-1.5 pt-4 pb-1">

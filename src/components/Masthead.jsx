@@ -1,53 +1,42 @@
-/**
- * Modernist masthead — flush left, mono kicker, hairline close — with a
- * Y2K chrome wordmark.
- *
- * lede/anatomy carry inline <strong>/<em> from the source content, which
- * is authored in this repo and not user input.
- */
-export default function Masthead({ t, lang }) {
+import { STYLES } from "../data/content.js";
+import Swatch from "./Swatch.jsx";
+
+const featuredStyles = ["trad", "glass"].map((code) => STYLES.findIndex((style) => style.c === code));
+
+export default function Masthead({ t, lang, onExploreComponents, onOpenStyle }) {
   const my = lang === "my";
 
   return (
-    <header className="mt-8 border-b border-rule pb-9">
-      <p
-        className={`label ${my ? "label-my" : ""} m-0 mb-5 flex flex-wrap items-center gap-3.5`}
-      >
-        {t.kick}
-        <span className="text-ink-3">{t.kick2}</span>
-      </p>
+    <header className="masthead">
+      <div>
+        <h1 className={my ? "masthead-title my" : "masthead-title"}>
+          {t.title}
+        </h1>
+        <p className={`masthead-intro ${my ? "my" : ""}`}>{t.intro}</p>
+        <button type="button" className={`primary-button ${my ? "my" : ""}`} onClick={onExploreComponents}>
+          {t.exploreComponents}
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
 
-      <h1
-        className={
-          my
-            ? "chrome my m-0 max-w-[15ch] text-[clamp(30px,5.4vw,52px)] leading-[1.42] font-semibold"
-            : "chrome m-0 max-w-[13ch] text-[clamp(42px,7.4vw,78px)] leading-[0.95] font-bold tracking-[-.035em]"
-        }
-      >
-        {t.title}
-      </h1>
-
-      <p
-        className={
-          my
-            ? "my m-0 mt-6 max-w-[54ch] text-[15px] text-ink-2 [&_strong]:font-semibold [&_strong]:text-ink"
-            : "m-0 mt-6 max-w-[60ch] text-[16px] text-ink-2 [&_strong]:font-semibold [&_strong]:text-ink"
-        }
-        dangerouslySetInnerHTML={{ __html: t.lede }}
-      />
-
-      {/* Anatomy legend — three sunk chips, the modernist key to the grid */}
-      <ul className="m-0 mt-7 flex list-none flex-wrap gap-2.5 p-0">
-        {t.anat.map((item) => (
-          <li
-            key={item}
-            className={`nm-sink px-3.5 py-2 text-[11.5px] text-ink-3 [&_b]:font-medium [&_b]:text-ink-2 ${
-              my ? "my text-[12.5px]" : "font-mono"
-            }`}
-            dangerouslySetInnerHTML={{ __html: item }}
-          />
-        ))}
-      </ul>
+      <figure className="featured-swatches">
+        <div className="featured-swatches-grid">
+          {featuredStyles.map((index) => {
+            const style = STYLES[index];
+            return (
+              <button key={style.c} className="featured-swatch" type="button" onClick={() => onOpenStyle(index)}>
+                <div className="featured-preview" aria-hidden="true">
+                  <Swatch style={style} />
+                </div>
+                <span className={my ? "my" : ""}>{my ? style.mn : style.n}</span>
+              </button>
+            );
+          })}
+        </div>
+        <figcaption className={my ? "my" : ""}>{t.featuredSwatches}</figcaption>
+      </figure>
     </header>
   );
 }

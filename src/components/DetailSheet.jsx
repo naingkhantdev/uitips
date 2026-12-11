@@ -46,7 +46,7 @@ export default function DetailSheet({ style, lang, t, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-[rgba(10,16,30,.62)] p-4 backdrop-blur-[3px]"
+      className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-[rgba(28,21,36,.62)] p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -55,7 +55,7 @@ export default function DetailSheet({ style, lang, t, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="sheet-title"
-        className="nm-raise m-auto w-full max-w-[580px] overflow-hidden p-3.5 shadow-[7px_7px_15px_var(--nm-lo),-7px_-7px_15px_var(--nm-hi),0_28px_70px_rgba(0,0,0,.45)]"
+        className="nm-raise m-auto w-full max-w-[580px] overflow-hidden p-3.5"
       >
         <div className="relative overflow-hidden rounded-[13px] shadow-[inset_0_0_0_1px_var(--nm-rule)]">
           <Swatch style={style} className="h-[212px]!" />
@@ -87,9 +87,7 @@ export default function DetailSheet({ style, lang, t, onClose }) {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className={`nm-raise-sm nm-lift y2k-gloss relative mt-1 w-full cursor-pointer py-3.5 font-medium text-accent ${
-              my ? "my text-[13px]" : "font-mono text-[11px] tracking-[.14em] uppercase"
-            }`}
+            className={`nm-raise-sm nm-lift mt-1 w-full cursor-pointer py-3 font-medium text-accent ${my ? "my" : ""}`}
           >
             {t.close}
           </button>

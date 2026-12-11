@@ -1,0 +1,284 @@
+/* ══════════════════════════════════════════════════════════════════
+   COMPONENT SPECIMENS
+   Same rule as the swatches and effects: these are content, not chrome,
+   so they are plain class-driven CSS. Behaviour that needs JS lives in
+   components/ComponentPreview.jsx and talks to this file through custom
+   properties (--x, --rx, --mx...).
+
+   The global reduced-motion rule in index.css stops every animation
+   here, so each base state is written to read as a finished still.
+   ══════════════════════════════════════════════════════════════════ */
+
+.cp {
+  position: relative; height: 170px; overflow: hidden; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: #0B0B12; color: #fff;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+.cp-fill {
+  position: relative; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.cp-ttl { font: 600 30px/1.1 var(--sans); letter-spacing: -.02em }
+.cp-over { position: relative; z-index: 2; pointer-events: none }
+.cp-btn {
+  font: 500 9.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 12px; border: 1px solid currentColor; border-radius: 4px;
+}
+
+/* ── Text ──────────────────────────────────────────────────────── */
+
+.cp-split { background: #101426 }
+.cp-split-word { display: inline-flex; overflow: hidden; padding-block: .08em }
+.cp-split-word span {
+  display: inline-block;
+  animation: cp-split 4s cubic-bezier(.2,.8,.2,1) both infinite;
+  animation-delay: calc(var(--i) * 70ms);
+}
+@keyframes cp-split {
+  0%       { transform: translateY(115%) }
+  18%, 80% { transform: translateY(0) }
+  100%     { transform: translateY(-115%) }
+}
+
+.cp-scramble { background: #07130F; color: #5CF2B0 }
+.cp-scramble-word { font-family: var(--mono); font-weight: 500; letter-spacing: 0; white-space: pre }
+
+.cp-type { background: #17110B; color: #FFD9A0 }
+.cp-caret {
+  display: inline-block; width: 2px; height: .95em; margin-left: 3px;
+  vertical-align: -.1em; background: currentColor;
+  animation: cp-blink 1s steps(2, jump-none) infinite;
+}
+@keyframes cp-blink { from { opacity: 1 } to { opacity: 0 } }
+
+.cp-ring { background: #150F24 }
+.cp-ring svg {
+  width: 140px; height: 140px; overflow: visible;
+  animation: cp-spin 16s linear infinite;
+}
+.cp-ring:hover svg { animation-play-state: paused }
+.cp-ring text {
+  font: 500 10.6px var(--mono); letter-spacing: .13em; fill: #C9B6FF;
+}
+.cp-ring-core {
+  position: absolute; font: 600 16px/1 var(--sans); letter-spacing: -.01em;
+}
+@keyframes cp-spin { to { transform: rotate(360deg) } }
+
+/* ── Cursor & micro-interaction ────────────────────────────────── */
+
+.cp-spotcard { background: #05060C; padding: 14px }
+.cp-spot-card {
+  --x: 50%; --y: 35%;
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 8px;
+  padding: 14px; border-radius: 10px;
+  background: #10121C; border: 1px solid #262A3A;
+}
+.cp-spot-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(150px circle at var(--x) var(--y), rgba(110,150,255,.42), transparent 75%);
+  opacity: .45; transition: opacity .25s ease;
+}
+.cp-spot-card:hover::before { opacity: 1 }
+.cp-spot-card > * { position: relative }
+
+.cp-tilt { background: radial-gradient(circle at 50% 30%, #23304F, #0A0E1A 75%) }
+.cp-tilt .cp-fill { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0% }
+.cp-tilt-card {
+  position: relative; overflow: hidden; width: 66%; height: 72%;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 7px;
+  padding: 12px 14px; border-radius: 12px;
+  background: linear-gradient(145deg, #3A62E8, #17235A);
+  box-shadow: 0 14px 28px rgba(0,0,0,.45);
+  transform: perspective(500px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .14s ease-out;
+  pointer-events: none;
+}
+.cp-tilt-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.3), transparent 60%);
+}
+.cp-tilt-card .cp-ttl { font-size: 24px }
+
+.cp-magnet { background: #16130C }
+.cp-magnet .cp-fill { --mx: 0px; --my: 0px }
+.cp-magnet-btn {
+  padding: 12px 22px; border-radius: 999px;
+  background: #F4F0E6; color: #16130C;
+  font: 600 13px/1 var(--sans);
+  pointer-events: none;
+  transform: translate(var(--mx), var(--my));
+  transition: transform .22s cubic-bezier(.2,1.4,.4,1);
+}
+
+.cp-spark { background: #14100A; color: #FFE7B8 }
+.cp-spark-area { cursor: crosshair; user-select: none }
+.cp-burst { position: absolute; width: 0; height: 0; pointer-events: none }
+.cp-burst i {
+  position: absolute; left: -1px; top: -5px; width: 2px; height: 10px; border-radius: 2px;
+  background: #FFC857;
+  animation: cp-ray .45s ease-out forwards;
+}
+@keyframes cp-ray {
+  from { transform: rotate(var(--a)) translateY(-6px) scaleY(1); opacity: 1 }
+  to   { transform: rotate(var(--a)) translateY(-30px) scaleY(.1); opacity: 0 }
+}
+
+.cp-dock { background: linear-gradient(160deg, #27314F, #0D1120); align-items: flex-end }
+.cp-dock-bar {
+  position: relative; margin-bottom: 18px; padding: 8px 12px;
+  display: flex; align-items: flex-end; gap: 14px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 14px;
+}
+.cp-dock-bar i {
+  display: block; width: 28px; height: 28px; border-radius: 8px;
+  transform-origin: 50% 100%;
+  transition: transform .1s ease-out;
+}
+
+/* ── Background ────────────────────────────────────────────────── */
+
+.cp-dots { background: #080B16 }
+.cp-dots-canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+
+.cp-meteors { background: radial-gradient(120% 90% at 50% 0%, #1A2145, #05060F 70%) }
+.cp-meteor {
+  position: absolute; z-index: 1;
+  top: calc(-10% + (var(--i) * 9%));
+  left: calc(-20% + (var(--i) * 17%));
+  width: 70px; height: 1.5px; border-radius: 2px;
+  background: linear-gradient(90deg, #fff, transparent);
+  opacity: .5;
+  transform: rotate(-145deg);
+  animation: cp-meteor 3.6s linear infinite;
+  animation-delay: calc(var(--i) * -.65s);
+}
+@keyframes cp-meteor {
+  0%   { transform: rotate(-145deg) translateX(0); opacity: 0 }
+  10%  { opacity: 1 }
+  55%  { opacity: 0 }
+  100% { transform: rotate(-145deg) translateX(-340px); opacity: 0 }
+}
+
+.cp-floor { background: linear-gradient(#10081F 45%, #2A0F45) }
+.cp-floor i {
+  position: absolute; left: -50%; right: -50%; bottom: -40%; height: 110%; z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(255,80,190,.55) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255,80,190,.55) 1px, transparent 1px);
+  background-size: 34px 34px;
+  transform: perspective(240px) rotateX(62deg);
+  transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+  animation: cp-floor 1.8s linear infinite;
+}
+@keyframes cp-floor { to { background-position: 0 34px } }
+
+/* ── Layout & scroll ───────────────────────────────────────────── */
+
+.cp-marquee { background: #0F1220 }
+.cp-marquee-mask {
+  width: 100%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.cp-marquee-track { display: flex; width: max-content; animation: cp-marquee 16s linear infinite }
+.cp-marquee:hover .cp-marquee-track { animation-play-state: paused }
+.cp-marquee-set { display: flex; gap: 10px; padding-right: 10px }
+.cp-marquee-set span {
+  padding: 9px 14px; border: 1px solid #333A55; border-radius: 999px;
+  font: 500 12px/1 var(--sans); white-space: nowrap;
+}
+@keyframes cp-marquee { to { transform: translateX(-50%) } }
+
+.cp-scroller {
+  width: 100%; height: 100%; overflow-y: auto; scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.3) transparent;
+}
+.cp-scroller:focus-visible { outline-offset: -3px }
+
+.cp-reveal { background: #0D1712 }
+.cp-reveal-list { padding: 14px 18px 60px }
+.cp-reveal-list p { margin: 0 0 14px; font: 600 26px/1.15 var(--sans); letter-spacing: -.02em }
+/* Browsers without scroll timelines simply show every line, fully visible. */
+@supports (animation-timeline: view()) {
+  .cp-reveal-list p {
+    animation: cp-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+@keyframes cp-reveal {
+  from { opacity: 0; transform: translateY(18px) scale(.96) }
+  to   { opacity: 1; transform: none }
+}
+
+.cp-stack { background: #0C0E18 }
+.cp-stack-list { padding: 10px 12px 44px }
+.cp-stack-card {
+  position: sticky; top: calc(var(--i) * 12px);
+  height: 104px; margin-bottom: 14px; padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: 0 -6px 14px rgba(0,0,0,.35);
+  font: 600 19px/1 var(--sans); letter-spacing: -.01em;
+}
+
+.cp-gallery { background: #0B0B12; padding: 10px }
+.cp-gallery-row { display: flex; gap: 5px; width: 100%; height: 100% }
+.cp-panel {
+  position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 8px;
+  transition: flex .38s cubic-bezier(.2,.8,.2,1);
+}
+.cp-panel span {
+  position: absolute; left: 10px; bottom: 9px;
+  font: 600 14px/1 var(--sans); white-space: nowrap;
+  opacity: 0; transition: opacity .2s ease;
+}
+.cp-panel:hover,
+.cp-gallery-row:not(:hover) .cp-panel:first-child { flex: 4 }
+.cp-panel:hover span,
+.cp-gallery-row:not(:hover) .cp-panel:first-child span { opacity: 1 }
+
+.cp-palette { background: linear-gradient(150deg, #1E2A4A, #0B0F1E); padding: 10px }
+.cp-palette-box {
+  width: 100%; max-width: 280px; height: 100%; overflow: hidden;
+  background: #12162A; border: 1px solid #333B5A; border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.45);
+}
+.cp-palette input {
+  width: 100%; padding: 9px 12px; color: #fff; background: none;
+  border: 0; border-bottom: 1px solid #333B5A; border-radius: 0;
+  font: 400 13px/1.2 var(--sans);
+}
+.cp-palette input::placeholder { color: #8A94B4 }
+.cp-palette input:focus-visible { outline: 2px solid #7FA6FF; outline-offset: -2px }
+.cp-palette ul { margin: 0; padding: 4px; list-style: none }
+.cp-palette li { padding: 5px 8px; border-radius: 6px; font: 400 12px/1.4 var(--sans); color: #C5CCE0 }
+.cp-palette li.on { background: #27365F; color: #fff }
+.cp-palette li.none { color: #8A94B4 }
+
+.cp-tabs { background: #101420 }
+.cp-tabs-bar {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+  width: min(84%, 240px); padding: 4px;
+  background: #1D2233; border-radius: 10px;
+}
+.cp-tabs-pill {
+  position: absolute; top: 4px; bottom: 4px; left: 4px;
+  width: calc((100% - 8px) / 3); border-radius: 7px;
+  background: #F2F4FA;
+  transform: translateX(calc(var(--on) * 100%));
+  transition: transform .28s cubic-bezier(.3,1.2,.5,1);
+}
+.cp-tabs button {
+  position: relative; padding: 8px 0; color: #AEB6CC; cursor: pointer;
+  background: none; border: 0;
+  font: 500 12px/1 var(--sans);
+  transition: color .2s ease;
+}
+.cp-tabs button[aria-pressed="true"] { color: #10131F }
+.cp-tabs button:focus-visible { outline: 2px solid #7FA6FF; outline-offset: 2px; border-radius: 6px }

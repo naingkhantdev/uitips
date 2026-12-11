@@ -1,86 +1,71 @@
 @import "tailwindcss";
 @import "./styles/swatches.css";
 @import "./styles/effects.css";
-
-/* ══════════════════════════════════════════════════════════════════
-   THREE STYLES, ONE SHELL
-
-   Modernism  — the skeleton. Strict grid, flush-left, hairline rules,
-                one accent colour, mono labels, no ornament that isn't
-                doing structural work.
-   Neumorphism — the surface. Every object is extruded from a single
-                ground colour with twin light/dark shadows; interactive
-                things press *in* when you use them.
-   Y2K        — the accent. Chrome-gradient wordmark, glossy blue orbs,
-                bevelled translucent pills, silver-blue everything.
-
-   They cohere because each owns a different layer: Modernism the
-   layout, Neumorphism the material, Y2K the colour and the highlights.
-   ══════════════════════════════════════════════════════════════════ */
+@import "./styles/components.css";
 
 :root {
-  /* ── neumorphic ground: one colour, everything is carved from it ── */
-  --nm-ground:   #DFE5F0;
-  --nm-sunk:     #D7DEEB;
-  --nm-lo:       #B3BFD4;   /* shadow away from the light */
-  --nm-hi:       #FFFFFF;   /* highlight toward the light */
-
-  /* ── modernist ink scale: three weights, no more ── */
-  --nm-ink:      #121A2B;
-  --nm-ink-2:    #4B5871;
-  --nm-ink-3:    #7B889F;
-  --nm-rule:     #C2CBDB;
-
-  /* ── the single accent (Y2K blue doubling as the modernist red) ── */
-  --nm-accent:   #1B44D8;
-  --nm-glow:     #4FA8FF;
-
-  /* ── Y2K chrome: light → silver → shadow → light ── */
-  --chrome: linear-gradient(#FFFFFF, #C6D2E4 42%, #5D7192 52%, #F0F5FC);
-
-  --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --my:"Noto Sans Myanmar","Myanmar Text","Padauk","Pyidaungsu",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
-  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  color-scheme: light;
+  --nm-ground: #f8f7f4;
+  --surface: #fff;
+  --nm-sunk: #efedf0;
+  --nm-ink: #201c27;
+  --nm-ink-2: #514a5b;
+  --nm-ink-3: #645c6e;
+  --nm-rule: #ded9e3;
+  --nm-accent: #5a36a1;
+  --accent-soft: #eee7fa;
+  --action: #54328f;
+  --action-hover: #432574;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --my: "Noto Sans Myanmar", "Myanmar Text", "Padauk", "Pyidaungsu", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --nm-ground: #1B2130;
-    --nm-sunk:   #161B28;
-    --nm-lo:     #10141E;
-    --nm-hi:     #262E41;
-    --nm-ink:    #E8EDF7;
-    --nm-ink-2:  #A2AEC4;
-    --nm-ink-3:  #75819A;
-    --nm-rule:   #2E3648;
-    --nm-accent: #7FA6FF;
-    --nm-glow:   #4FA8FF;
-    --chrome: linear-gradient(#FFFFFF, #A8B8D2 40%, #46577A 52%, #DCE6F6);
+    color-scheme: dark;
+    --nm-ground: #18161c;
+    --surface: #211e27;
+    --nm-sunk: #2a2532;
+    --nm-ink: #f1edf5;
+    --nm-ink-2: #ccc3d4;
+    --nm-ink-3: #b0a6bd;
+    --nm-rule: #413949;
+    --nm-accent: #d4baff;
+    --accent-soft: #372a4b;
+    --action: #6741a5;
+    --action-hover: #754fb5;
   }
 }
+
 :root[data-theme="dark"] {
-  --nm-ground: #1B2130; --nm-sunk: #161B28; --nm-lo: #10141E; --nm-hi: #262E41;
-  --nm-ink: #E8EDF7; --nm-ink-2: #A2AEC4; --nm-ink-3: #75819A; --nm-rule: #2E3648;
-  --nm-accent: #7FA6FF; --nm-glow: #4FA8FF;
-  --chrome: linear-gradient(#FFFFFF, #A8B8D2 40%, #46577A 52%, #DCE6F6);
+  color-scheme: dark;
+  --nm-ground: #18161c;
+  --surface: #211e27;
+  --nm-sunk: #2a2532;
+  --nm-ink: #f1edf5;
+  --nm-ink-2: #ccc3d4;
+  --nm-ink-3: #b0a6bd;
+  --nm-rule: #413949;
+  --nm-accent: #d4baff;
+  --accent-soft: #372a4b;
+  --action: #6741a5;
+  --action-hover: #754fb5;
 }
 
-/* Expose the runtime variables to Tailwind. `inline` keeps the var()
-   in the generated utility, so bg-ground / text-ink follow the theme. */
 @theme inline {
-  --color-ground:  var(--nm-ground);
-  --color-sunk:    var(--nm-sunk);
-  --color-ink:     var(--nm-ink);
-  --color-ink-2:   var(--nm-ink-2);
-  --color-ink-3:   var(--nm-ink-3);
-  --color-rule:    var(--nm-rule);
-  --color-accent:  var(--nm-accent);
-
-  --font-sans:  var(--sans);
-  --font-mono:  var(--mono);
+  --color-ground: var(--nm-ground);
+  --color-sunk: var(--nm-sunk);
+  --color-ink: var(--nm-ink);
+  --color-ink-2: var(--nm-ink-2);
+  --color-ink-3: var(--nm-ink-3);
+  --color-rule: var(--nm-rule);
+  --color-accent: var(--nm-accent);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
   --font-serif: var(--serif);
-  --font-my:    var(--my);
+  --font-my: var(--my);
 }
 
 @layer base {
@@ -90,90 +75,320 @@
     font: 400 15px/1.6 var(--sans);
     -webkit-font-smoothing: antialiased;
   }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--nm-ink);
+  }
   :focus-visible {
     outline: 2px solid var(--nm-accent);
     outline-offset: 3px;
-    border-radius: 3px;
   }
 }
 
 @layer components {
-  /* ── Neumorphism ────────────────────────────────────────────────
-     Extruded from the ground, never floated above it. Radius stays
-     moderate so Modernism's grid still reads through the softness. */
-  .nm-raise {
-    background: var(--nm-ground);
-    border-radius: 18px;
-    box-shadow: 7px 7px 15px var(--nm-lo), -7px -7px 15px var(--nm-hi);
-  }
-  .nm-raise-sm {
-    background: var(--nm-ground);
-    border-radius: 12px;
-    box-shadow: 4px 4px 9px var(--nm-lo), -4px -4px 9px var(--nm-hi);
+  .nm-raise, .nm-raise-sm {
+    background: var(--surface);
+    border: 1px solid var(--nm-rule);
+    border-radius: 14px;
   }
   .nm-sink {
     background: var(--nm-sunk);
-    border-radius: 14px;
-    box-shadow: inset 4px 4px 9px var(--nm-lo), inset -4px -4px 9px var(--nm-hi);
-  }
-  /* The press. Neumorphism's one genuine advantage: the affordance
-     inverts, so the control reports its own state. */
-  .nm-press {
-    box-shadow: inset 5px 5px 10px var(--nm-lo), inset -5px -5px 10px var(--nm-hi);
+    border-radius: 8px;
   }
   .nm-lift {
-    transition: box-shadow .22s ease, transform .22s ease;
+    transition: border-color .18s ease, background-color .18s ease;
   }
   .nm-lift:hover {
-    transform: translateY(-3px);
-    box-shadow: 10px 10px 22px var(--nm-lo), -10px -10px 22px var(--nm-hi);
+    border-color: var(--nm-accent);
   }
   .nm-lift:active {
-    transform: translateY(0);
-    box-shadow: inset 5px 5px 11px var(--nm-lo), inset -5px -5px 11px var(--nm-hi);
+    background: var(--accent-soft);
   }
-
-  /* ── Y2K ────────────────────────────────────────────────────────
-     Chrome type and bevelled gloss on the active controls. Used sparingly:
-     a couple of accents on the page, not thirty. */
-  .chrome {
-    background: var(--chrome);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 1px 0 var(--nm-hi)) drop-shadow(0 3px 5px rgba(12,26,54,.35));
-  }
-  .y2k-gloss::before {
-    content: "";
-    position: absolute;
-    inset: 2px 2px 52% 2px;
-    border-radius: inherit;
-    background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.05));
-    pointer-events: none;
-  }
-
-  /* ── Modernism ──────────────────────────────────────────────────
-     Mono labels in caps, a hairline under every section head, numerals
-     that line up in a column. The discipline the other two lack. */
   .label {
-    font: 500 10px/1 var(--mono);
-    letter-spacing: .16em;
-    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
     color: var(--nm-accent);
   }
-  .label-my {
-    font: 500 12px/1.5 var(--my);
-    letter-spacing: 0;
-    text-transform: none;
-  }
+  .label-my { font-family: var(--my); }
   .num { font-variant-numeric: tabular-nums; }
 }
 
-/* Burmese needs more leading and no letter-spacing tricks; the shell's
-   mono/uppercase treatments are latin-only and get switched off here. */
 .my { font-family: var(--my); line-height: 1.85; letter-spacing: 0; }
+
+.topbar {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 8px;
+}
+
+.site-mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.site-logo {
+  position: relative;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.metallic-paint.site-logo-paint {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-logo:has(.site-logo-paint[data-paint-ready]) .site-logo-fallback {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metallic-paint.site-logo-paint {
+    display: none;
+  }
+}
+
+.language-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--nm-rule);
+  border-radius: 10px;
+}
+
+.language-switch button {
+  min-height: 36px;
+  padding: 4px 11px;
+  border-radius: 6px;
+  color: var(--nm-ink-2);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.language-switch button[aria-pressed="true"],
+.language-switch button:hover {
+  background: var(--accent-soft);
+  color: var(--nm-accent);
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: clamp(28px, 4.2vw, 56px);
+  border-bottom: 1px solid var(--nm-rule);
+}
+
+.masthead-title {
+  max-width: 13ch;
+  font: 400 clamp(3.25rem, 6vw, 5.5rem)/.94 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.masthead-title.my {
+  max-width: 15em;
+  font: 600 clamp(1.85rem, 3.75vw, 3.35rem)/1.55 var(--my);
+  letter-spacing: 0;
+}
+
+.masthead-intro {
+  max-width: 43ch;
+  margin-top: 16px;
+  color: var(--nm-ink-2);
+  font-size: 17px;
+}
+
+.masthead-intro.my { max-width: 36em; font-size: 15px; }
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  background: var(--action);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+
+.primary-button:hover { background: var(--action-hover); }
+.primary-button svg { width: 18px; height: 18px; }
+
+.spotlight-card.spotlight-demo {
+  padding: 0;
+  border-radius: 14px;
+  background-color: #2a1d3c;
+  box-shadow: none;
+}
+
+.featured-swatches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 16px);
+}
+
+.featured-swatch {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  border: 1px solid var(--nm-rule);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .18s ease;
+}
+
+.featured-swatch:hover { border-color: var(--nm-accent); }
+
+.featured-preview {
+  overflow: hidden;
+  border-radius: 11px 11px 0 0;
+}
+
+.featured-swatch > span {
+  padding: 9px 12px;
+  color: var(--nm-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.featured-swatches figcaption {
+  margin-top: 10px;
+  color: var(--nm-ink-3);
+  font-size: 13px;
+  text-align: center;
+}
+
+.site-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--nm-rule);
+  background: var(--nm-ground);
+}
+
+.section-tabs {
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 3px 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nm-rule) transparent;
+}
+
+/* Pill Nav's rising fill, adapted to a keyboard-operated tab list. */
+.section-tabs button {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  min-height: 44px;
+  padding: 6px clamp(12px, 1.4vw, 20px);
+  overflow: hidden;
+  border-radius: 999px;
+  color: var(--nm-ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.section-tabs button:focus-visible { outline-offset: -2px; }
+
+.section-tabs button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent-soft);
+  clip-path: inset(100% 0 0 round 999px);
+  transition: clip-path .2s ease-out;
+  content: "";
+}
+
+@media (hover: hover) {
+  .section-tabs button:hover::before { clip-path: inset(0 round 999px); }
+}
+
+.section-tabs button[aria-selected="true"] { color: white; }
+.section-tabs button[aria-selected="true"]::before {
+  background: var(--action);
+  clip-path: inset(0 round 999px);
+  transition: none;
+}
+
+#section-panel { scroll-margin-top: 72px; }
+#section-content > section:first-child { padding-top: 36px; }
+
+.react-bits-demos { margin-bottom: 40px; }
+.react-bits-demos h3 { margin-bottom: 14px; font-size: 18px; font-weight: 600; }
+.react-bits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.react-bits-grid article { padding: 12px; }
+.react-bits-copy { display: grid; gap: 5px; padding: 13px 4px 3px; }
+.react-bits-copy h4 { font-weight: 600; }
+.react-bits-copy p { color: var(--nm-ink-2); }
+.react-bits-copy a {
+  width: fit-content;
+  color: var(--nm-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.spotlight-demo,
+.magnet-demo {
+  display: grid;
+  place-items: center;
+  min-height: 154px;
+  border-radius: 12px;
+}
+
+.spotlight-demo-mark { color: #f9f2ff; font: 400 72px/.95 var(--serif); }
+.magnet-demo { background: var(--accent-soft); }
+.magnet-sample {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 7px;
+  background: var(--action);
+  color: white;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .masthead { grid-template-columns: minmax(0, 1fr); }
+  .masthead-title { font-size: clamp(3rem, 9.5vw, 4.5rem); }
+  .featured-preview .swatch { height: 145px; padding: 8px; }
+  .featured-preview .sw-trad .mini { padding-inline: 7px; }
+  .featured-preview .sw-glass .mini { padding-inline: 9px; }
+}
+
+@media (max-width: 480px) {
+  .react-bits-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .nm-lift:hover { transform: none; }
+  .spotlight-demo .spotlight-card__light,
+  .spotlight-demo .spotlight-card__edge { display: none; }
+  .magnet-demo [data-magnet-active] > div { transform: none !important; }
 }

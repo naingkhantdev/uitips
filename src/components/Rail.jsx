@@ -19,7 +19,7 @@ export default function Rail({ items, lang }) {
             >
               {my ? item.m : item.e}
             </span>
-            <span className="absolute bottom-0 left-0 h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--nm-glow)]" />
+            <span className="absolute bottom-0 left-0 h-2 w-2 rounded-full bg-accent" />
             <span className="absolute bottom-[3px] left-0 h-px w-full bg-rule" />
           </li>
         ))}
