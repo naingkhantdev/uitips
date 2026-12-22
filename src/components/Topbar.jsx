@@ -9,7 +9,7 @@ const [vaporModule] = Object.values(
 );
 const VaporType = vaporModule?.VaporType ?? vaporModule?.default;
 
-export default function Topbar({ lang, setLang }) {
+export default function Topbar({ lang, setLang, children }) {
   return (
     <div className="topbar">
       <div className="site-mark">
@@ -49,6 +49,8 @@ export default function Topbar({ lang, setLang }) {
           <span>{BRAND_NAME}</span>
         )}
       </div>
+
+      {children}
 
       <div className="language-switch" role="group" aria-label={lang === "my" ? "ဘာသာစကား" : "Language"}>
         {[["en", "English"], ["my", "မြန်မာ"]].map(([code, label]) => (

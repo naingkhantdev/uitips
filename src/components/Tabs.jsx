@@ -1,19 +1,6 @@
-import { useEffect, useRef } from "react";
-
 export default function Tabs({ tabs, active, onChange, onActivate, lang }) {
-  const rowRef = useRef(null);
-  const activeRef = useRef(null);
-
-  useEffect(() => {
-    const row = rowRef.current;
-    const item = activeRef.current;
-    if (!row || !item) return;
-    const bounds = row.getBoundingClientRect();
-    const pill = item.getBoundingClientRect();
-    if (pill.left < bounds.left || pill.right > bounds.right) {
-      row.scrollLeft += pill.left - bounds.left - (bounds.width - pill.width) / 2;
-    }
-  }, [active, lang]);
+  const my = lang === "my";
+  const sectionsLabel = my ? "ကဏ္ဍများ" : "Sections";
 
   function handleKeyDown(event, index) {
     const positions = {
@@ -32,30 +19,37 @@ export default function Tabs({ tabs, active, onChange, onActivate, lang }) {
 
   return (
     <div className="site-navigation">
-      <div
-        ref={rowRef}
-        className="section-tabs"
-        role="tablist"
-        aria-label={lang === "my" ? "ကဏ္ဍများ" : "Sections"}
-      >
+      <div className="section-tabs" role="tablist" aria-label={sectionsLabel}>
         {tabs.map((tab, index) => (
           <button
             key={tab.id}
-            ref={active === tab.id ? activeRef : null}
             id={`tab-${tab.id}`}
             type="button"
             role="tab"
             tabIndex={active === tab.id ? 0 : -1}
             aria-selected={active === tab.id}
             aria-controls="section-content"
-            className={lang === "my" ? "my" : ""}
+            className={my ? "my" : ""}
             onClick={() => onActivate(tab.id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
           >
-            <span className="section-tab-label">{tab.label}</span>
+            {tab.label}
           </button>
         ))}
       </div>
+      <label className={`section-picker ${my ? "my" : ""}`}>
+        <span>{sectionsLabel}</span>
+        <select
+          value={active}
+          aria-controls="section-content"
+          onChange={(event) => onActivate(event.target.value)}
+        >
+          {tabs.map((tab) => <option key={tab.id} value={tab.id}>{tab.label}</option>)}
+        </select>
+        <svg className="section-picker-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m5.5 8 4.5 4.5L14.5 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </label>
     </div>
   );
 }

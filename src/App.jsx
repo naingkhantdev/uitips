@@ -47,8 +47,9 @@ export default function App() {
 
   return (
     <div className="mx-auto max-w-[1220px] px-5 pb-20 sm:px-8">
-      <Topbar lang={lang} setLang={setLang} />
-      <Tabs tabs={TABS} active={tab} onChange={setTab} onActivate={showSection} lang={lang} />
+      <Topbar lang={lang} setLang={setLang}>
+        <Tabs tabs={TABS} active={tab} onChange={setTab} onActivate={showSection} lang={lang} />
+      </Topbar>
       <Masthead
         t={t}
         lang={lang}

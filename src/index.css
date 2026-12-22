@@ -6,6 +6,9 @@
 :root {
   color-scheme: light;
   --nm-ground: #f8f7f4;
+  --moat-opacity: .36;
+  --moat-filter: none;
+  --moat-blend: multiply;
   --surface: #fff;
   --nm-sunk: #efedf0;
   --nm-ink: #201c27;
@@ -26,6 +29,9 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --nm-ground: #18161c;
+    --moat-opacity: .24;
+    --moat-filter: invert(1);
+    --moat-blend: screen;
     --surface: #211e27;
     --nm-sunk: #2a2532;
     --nm-ink: #f1edf5;
@@ -42,6 +48,9 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --nm-ground: #18161c;
+  --moat-opacity: .24;
+  --moat-filter: invert(1);
+  --moat-blend: screen;
   --surface: #211e27;
   --nm-sunk: #2a2532;
   --nm-ink: #f1edf5;
@@ -69,11 +78,26 @@
 }
 
 @layer base {
+  html { background: var(--nm-ground); }
   body {
     background: var(--nm-ground);
+    isolation: isolate;
     color: var(--nm-ink);
     font: 400 15px/1.6 var(--sans);
     -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: clamp(540px, 50vw, 1000px);
+    background: url("./mandalay-moat.jpg") center top / cover no-repeat;
+    opacity: var(--moat-opacity);
+    filter: var(--moat-filter);
+    mix-blend-mode: var(--moat-blend);
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 72%, transparent);
+    pointer-events: none;
   }
   ::selection {
     background: var(--accent-soft);
@@ -116,16 +140,20 @@
 .my { font-family: var(--my); line-height: 1.85; letter-spacing: 0; }
 
 .topbar {
-  min-height: 64px;
-  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-areas: "brand language" "sections sections";
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-block: 8px;
+  gap: 8px 12px;
+  padding-block: 8px 10px;
+  background: var(--nm-ground);
 }
 
 .site-mark {
+  grid-area: brand;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -158,11 +186,10 @@
 }
 
 .language-switch {
+  grid-area: language;
   display: flex;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--nm-rule);
-  border-radius: 10px;
 }
 
 .language-switch button {
@@ -277,67 +304,110 @@
 }
 
 .site-navigation {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  padding-block: 6px;
-  border-bottom: 1px solid var(--nm-rule);
-  background: var(--nm-ground);
+  grid-area: sections;
+  min-width: 0;
 }
 
-.section-tabs {
-  display: flex;
-  gap: 4px;
-  width: max-content;
-  max-width: 100%;
-  margin-inline: auto;
-  padding: 3px 4px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--nm-rule) transparent;
+.section-tabs { display: none; }
+
+.section-picker {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  color: var(--nm-ink-3);
+  font-size: 12px;
 }
 
-/* Pill Nav's rising fill, adapted to a keyboard-operated tab list. */
+.section-picker > span {
+  font-weight: 500;
+}
+
+.section-picker select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px 30px 5px 0;
+  color: var(--nm-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+}
+
+.section-picker:focus-within {
+  outline: 2px solid var(--nm-accent);
+  outline-offset: 2px;
+}
+
+.section-picker select:focus-visible { outline: none; }
+
+.section-picker-chevron {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translateY(-50%);
+  color: var(--nm-accent);
+  pointer-events: none;
+}
+
 .section-tabs button {
   position: relative;
-  isolation: isolate;
-  flex: none;
   min-height: 44px;
-  padding: 6px clamp(12px, 1.4vw, 20px);
-  overflow: hidden;
-  border-radius: 999px;
+  padding: 4px clamp(6px, 0.72vw, 10px) 9px;
   color: var(--nm-ink-2);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
+  transition: color .18s ease;
+}
+
+.section-tabs button:hover { color: var(--nm-ink); }
+
+.section-tabs button[aria-selected="true"] {
+  color: var(--nm-accent);
+  font-weight: 600;
+}
+
+.section-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
 }
 
 .section-tabs button:focus-visible { outline-offset: -2px; }
 
-.section-tabs button::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--accent-soft);
-  clip-path: inset(100% 0 0 round 999px);
-  transition: clip-path .2s ease-out;
-  content: "";
+#section-panel { scroll-margin-top: 120px; }
+
+@media (min-width: 1100px) {
+  .topbar {
+    grid-template-areas: "brand sections language";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 68px;
+    gap: clamp(12px, 1.5vw, 22px);
+  }
+
+  .section-tabs {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    gap: clamp(3px, 0.65vw, 9px);
+  }
+
+  .section-picker { display: none; }
+  #section-panel { scroll-margin-top: 76px; }
 }
 
-@media (hover: hover) {
-  .section-tabs button:hover::before { clip-path: inset(0 round 999px); }
-}
-
-.section-tabs button[aria-selected="true"] { color: white; }
-.section-tabs button[aria-selected="true"]::before {
-  background: var(--action);
-  clip-path: inset(0 round 999px);
-  transition: none;
-}
-
-#section-panel { scroll-margin-top: 72px; }
 #section-content > section:first-child { padding-top: 36px; }
 
 .react-bits-demos { margin-bottom: 40px; }
@@ -375,6 +445,7 @@
 }
 
 @media (max-width: 700px) {
+  body::before { background-position: 15% top; }
   .masthead { grid-template-columns: minmax(0, 1fr); }
   .masthead-title { font-size: clamp(3rem, 9.5vw, 4.5rem); }
   .featured-preview .swatch { height: 145px; padding: 8px; }
