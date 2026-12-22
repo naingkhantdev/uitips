@@ -14,9 +14,18 @@ import Rail from "./components/Rail.jsx";
 import ReactBitsDemos from "./components/ReactBitsDemos.jsx";
 
 const pad = (n) => String(n).padStart(2, "0");
+const languageStorageKey = "rkydesign-language";
+
+function getInitialLanguage() {
+  try {
+    return localStorage.getItem(languageStorageKey) === "en" ? "en" : "my";
+  } catch {
+    return "my";
+  }
+}
 
 export default function App() {
-  const [lang, setLang] = useState("my");
+  const [lang, setLang] = useState(getInitialLanguage);
   const [openIndex, setOpenIndex] = useState(null);
   const [tab, setTab] = useState("styles");
   const panelRef = useRef(null);
@@ -25,6 +34,11 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    try {
+      localStorage.setItem(languageStorageKey, lang);
+    } catch {
+      // The language switch still works when browser storage is unavailable.
+    }
   }, [lang]);
 
   const TABS = [
@@ -208,7 +222,7 @@ export default function App() {
             <SpecimenGroups
               groups={COMP_GROUPS}
               items={COMPONENTS}
-              renderPreview={(c) => <ComponentPreview id={c.id} />}
+              renderPreview={(c) => <ComponentPreview id={c.id} lang={lang} />}
               t={t}
               my={my}
             />

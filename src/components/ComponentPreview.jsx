@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import SmokeHeadline from "./SmokeHeadline.jsx";
+import StippleType from "./StippleType.jsx";
+import VaporTextPreview from "./VaporTextPreview.jsx";
 
 /**
  * Live, usable specimens for the Components tab. Where the component allows
@@ -31,6 +34,60 @@ function SplitText() {
         <span key={i} style={{ "--i": i }}>{ch}</span>
       ))}
     </span>
+  );
+}
+
+function SmokeText({ lang }) {
+  const [replay, setReplay] = useState(0);
+
+  return (
+    <div className="cp-text-demo">
+      <SmokeHeadline key={replay} as="span" text={WORD} lang="en" className="cp-ttl" />
+      <button type="button" className="cp-text-replay" onClick={() => setReplay((value) => value + 1)}>
+        {lang === "my" ? "ပြန်ဖွင့်ရန်" : "Replay"}
+      </button>
+    </div>
+  );
+}
+
+function CipherReveal({ lang }) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@%";
+  const characters = Array.from(WORD);
+  const finalFrame = 4 + characters.length * 3;
+  const [frame, setFrame] = useState(finalFrame);
+  const [replay, setReplay] = useState(0);
+
+  useEffect(() => {
+    if (reducedMotion()) {
+      setFrame(finalFrame);
+      return;
+    }
+
+    let next = 0;
+    setFrame(next);
+    const timer = setInterval(() => {
+      next += 1;
+      setFrame(next);
+      if (next >= finalFrame) clearInterval(timer);
+    }, 50);
+    return () => clearInterval(timer);
+  }, [replay, finalFrame]);
+
+  const locked = Math.max(0, Math.floor((frame - 4) / 3));
+
+  return (
+    <div className="cp-text-demo cp-cipher-content">
+      <span className="cp-cipher-word" role="img" aria-label={WORD}>
+        {characters.map((character, index) => (
+          <span key={index} aria-hidden="true" className={index < locked ? "is-decoded" : ""}>
+            {index < locked ? character : alphabet[(frame * 13 + index * 17) % alphabet.length]}
+          </span>
+        ))}
+      </span>
+      <button type="button" className="cp-text-replay" onClick={() => setReplay((value) => value + 1)}>
+        {lang === "my" ? "ပြန်ဖွင့်ရန်" : "Replay"}
+      </button>
+    </div>
   );
 }
 
@@ -446,6 +503,10 @@ function SlidingTabs() {
 
 const PREVIEWS = {
   split: SplitText,
+  smoketext: SmokeText,
+  cipher: CipherReveal,
+  stipple: StippleType,
+  vapor: VaporTextPreview,
   scramble: ScrambleText,
   type: Typewriter,
   ring: CircularText,
@@ -467,13 +528,13 @@ const PREVIEWS = {
 
 /* These contain real controls or a keyboard-scrollable region, so they stay
    in the accessibility tree. The rest are decoration. */
-const OPERABLE = new Set(["reveal", "stack", "palette", "tabs"]);
+const OPERABLE = new Set(["smoketext", "cipher", "stipple", "vapor", "reveal", "stack", "palette", "tabs"]);
 
-export default function ComponentPreview({ id }) {
+export default function ComponentPreview({ id, lang }) {
   const Preview = PREVIEWS[id];
   return (
     <div className={`cp cp-${id}`} aria-hidden={OPERABLE.has(id) ? undefined : "true"}>
-      <Preview />
+      <Preview lang={lang} />
     </div>
   );
 }

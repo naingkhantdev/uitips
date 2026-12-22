@@ -1,17 +1,16 @@
 import { STYLES } from "../data/content.js";
 import Swatch from "./Swatch.jsx";
+import SmokeHeadline from "./SmokeHeadline.jsx";
 
 const featuredStyles = ["trad", "glass"].map((code) => STYLES.findIndex((style) => style.c === code));
-
 export default function Masthead({ t, lang, onExploreComponents, onOpenStyle }) {
   const my = lang === "my";
+  const titleClass = my ? "masthead-title my" : "masthead-title";
 
   return (
     <header className="masthead">
       <div>
-        <h1 className={my ? "masthead-title my" : "masthead-title"}>
-          {t.title}
-        </h1>
+        <SmokeHeadline key={lang} text={t.title} lang={lang} className={titleClass} />
         <p className={`masthead-intro ${my ? "my" : ""}`}>{t.intro}</p>
         <button type="button" className={`primary-button ${my ? "my" : ""}`} onClick={onExploreComponents}>
           {t.exploreComponents}
