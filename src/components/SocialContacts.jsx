@@ -5,7 +5,7 @@ import { FaDiscord, FaLinkedinIn, FaTelegram, FaTiktok } from "react-icons/fa6";
 const discordUsername = "yapzor993";
 const linkedInName = "Naing Khant Win";
 const socialContacts = [
-  { name: "Discord", Icon: FaDiscord, detail: discordUsername, copy: discordUsername },
+  { name: "Discord", Icon: FaDiscord, detail: discordUsername, copy: discordUsername, href: "https://discord.com/channels/@me" },
   { name: "Telegram", Icon: FaTelegram, detail: "@rkydev", href: "https://t.me/rkydev" },
   { name: "LinkedIn", Icon: FaLinkedinIn, detail: linkedInName, search: true, href: `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(linkedInName)}` },
   { name: "TikTok", Icon: FaTiktok, detail: "@rkydev", href: "https://www.tiktok.com/@rkydev" },
@@ -38,17 +38,21 @@ export default function SocialContacts({ t, lang }) {
           );
 
           return (
-            <li key={name}>
+            <li key={name} className="flex min-w-0 items-center">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={search ? `${t.contactLinkedInSearch}: ${detail}` : copy ? `${t.contactOpenDiscord}: ${detail}` : undefined}
+                className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-md px-1 py-1 text-sm font-medium text-ink transition-colors hover:text-accent"
+              >
+                {content}
+              </a>
               {copy ? (
-                <button type="button" onClick={() => copyUsername(copy)} aria-label={`${t.contactCopyUsername}: ${copy}`} className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md px-1 py-1 text-sm font-medium text-ink transition-colors hover:text-accent">
-                  {content}
-                  {copyStatus === "copied" ? <Done size={15} className="ml-auto shrink-0 text-accent" /> : <Copy size={15} className="ml-auto shrink-0 text-ink-3" />}
+                <button type="button" onClick={() => copyUsername(copy)} aria-label={`${t.contactCopyUsername}: ${copy}`} title={t.contactCopyUsername} className="grid min-h-11 w-8 shrink-0 cursor-pointer place-items-center rounded-md text-ink-3 transition-colors hover:text-accent">
+                  {copyStatus === "copied" ? <Done size={15} className="text-accent" /> : <Copy size={15} />}
                 </button>
-              ) : (
-                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={search ? `${t.contactLinkedInSearch}: ${detail}` : undefined} className="flex min-h-11 items-center gap-2.5 rounded-md px-1 py-1 text-sm font-medium text-ink transition-colors hover:text-accent">
-                  {content}
-                </a>
-              )}
+              ) : null}
             </li>
           );
         })}
