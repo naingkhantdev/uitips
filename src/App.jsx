@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { STYLES, GROUPS, RAIL, METHOD, VOCAB, COLOR, ALIGN, COMBOS, LIBRARIES, EFFECTS, FX_GROUPS, COMPONENTS, COMP_GROUPS, UI } from "./data/content.js";
+import { STYLES, GROUPS, RAIL, COLOR, COMBOS, LIBRARIES, EFFECTS, FX_GROUPS, COMPONENTS, COMP_GROUPS, UI } from "./data/content.js";
 import Topbar from "./components/Topbar.jsx";
 import Masthead from "./components/Masthead.jsx";
 import ComboPreview from "./components/ComboPreview.jsx";
@@ -47,7 +47,6 @@ export default function App() {
     { id: "combos", label: t.tabCombos },
     { id: "effects", label: t.tabEffects },
     { id: "components", label: t.tabComponents },
-    { id: "principles", label: t.tabPrinciples },
     { id: "resources", label: t.tabResources }
   ];
 
@@ -233,67 +232,6 @@ export default function App() {
               my={my}
             />
           </section>
-        )}
-
-        {tab === "principles" && (
-          <>
-            <section className="pt-14">
-              <SectionHead lang={lang} title={t.method} count={pad(METHOD.length)} intro={t.methodP} />
-              <dl className="nm-raise m-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-11 gap-y-0 px-6 py-2">
-                {METHOD.map((row) => (
-                  <div
-                    key={row[0]}
-                    className="grid grid-cols-[minmax(0,150px)_1fr] items-baseline gap-4 border-t border-rule py-3.5 max-[560px]:grid-cols-1 max-[560px]:gap-1"
-                  >
-                    <dt className={`m-0 text-[13px] font-semibold text-ink ${my ? "my" : ""}`}>
-                      {my ? row[1] : row[0]}
-                    </dt>
-                    <dd className={`m-0 text-[13.5px] leading-[1.5] text-ink-2 ${my ? "my" : ""}`}>
-                      {my ? row[3] : row[2]}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            <section className="pt-14">
-              <SectionHead lang={lang} title={t.alignH} count={pad(ALIGN.length)} intro={t.alignP} />
-              <dl className="nm-raise m-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-11 gap-y-0 px-6 py-2">
-                {ALIGN.map((row) => (
-                  <div
-                    key={row[0]}
-                    className="grid grid-cols-[minmax(0,170px)_1fr] items-baseline gap-4 border-t border-rule py-3.5 max-[560px]:grid-cols-1 max-[560px]:gap-1"
-                  >
-                    <dt className={`m-0 text-[13px] font-semibold text-ink ${my ? "my" : ""}`}>
-                      {my ? row[1] : row[0]}
-                    </dt>
-                    <dd className={`m-0 text-[13.5px] leading-[1.5] text-ink-2 ${my ? "my" : ""}`}>
-                      {my ? row[3] : row[2]}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            <section className="pt-14">
-              <SectionHead lang={lang} title={t.vocabH} count={pad(VOCAB.length)} intro={t.vocabP} />
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3">
-                {VOCAB.map((word) => (
-                  <div key={word[0]} className="nm-raise-sm px-4 py-3.5">
-                    <b className="block font-mono text-[12px] leading-[1.4] font-medium text-ink">
-                      {word[0]}
-                      {my && <span className="my ml-1.5 text-ink-2">{word[1]}</span>}
-                    </b>
-                    <span
-                      className={`mt-1 block text-[12.5px] leading-[1.45] text-ink-3 ${my ? "my" : ""}`}
-                    >
-                      {my ? word[3] : word[2]}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </>
         )}
 
         {tab === "resources" && (

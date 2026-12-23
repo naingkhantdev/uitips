@@ -488,34 +488,6 @@ export const RAIL = [
   { y: "2022", e: "Bento grids + neo-brutalism", m: "ဘန်တိုဂရစ် ထမင်းဗူးကွက် + နီယို-ဘရူတယ်လစ်ဇမ်" }
 ];
 
-export const METHOD = [
-  ["UX vs UI", "UX နှင့် UI", "UX is the flow and the decisions; UI is the surface people touch. One person often does both.", "UX သည် အသုံးပြုပုံ အဆင့်ဆင့်နှင့် ဆုံးဖြတ်ချက်များ ဖြစ်ပြီး၊ UI သည် လူများ ထိတွေ့ကိုင်တွယ်ရသော မျက်နှာပြင် ဖြစ်သည်။ လူတစ်ဦးတည်းမှ နှစ်မျိုးလုံး လုပ်ဆောင်သည်များသည်။"],
-  ["Human-centred design", "လူကို ဗဟိုပြုသော ဒီဇိုင်း (HCD)", "Decisions come from watching real users, not from the team's taste.", "ဆုံးဖြတ်ချက်များသည် အဖွဲ့၏ အကြိုက်မှ မဟုတ်ဘဲ တကယ့် အသုံးပြုသူများကို လေ့လာစောင့်ကြည့်ခြင်းမှ လာသည်။"],
-  ["Design thinking", "ဒီဇိုင်း တွေးခေါ်နည်းစနစ်", "The five-step loop: empathise, define, ideate, prototype, test.", "အဆင့် ၅ ဆင့် ပါဝင်သော အဝိုင်းပတ် - ကိုယ်ချင်းစာ၊ ပြဿနာသတ်မှတ်၊ အကြံထုတ်၊ နမူနာပြု၊ စမ်းသပ်။"],
-  ["Design system", "ဒီဇိုင်း စနစ်", "Reusable components plus the rules for using them. Material is one.", "ပြန်လည်အသုံးပြုနိုင်သော Component များနှင့် ၎င်းတို့ကို အသုံးပြုရန် စည်းမျဉ်းများ။ Material Design သည် တစ်ခုအပါအဝင် ဖြစ်သည်။"],
-  ["Atomic design", "အက်တမ် ဒီဇိုင်းစနစ်", "A way to organise a system: atoms, molecules, organisms, templates, pages.", "ဒီဇိုင်းစနစ်တစ်ခုကို ဖွဲ့စည်းသည့်နည်း - အက်တမ်၊ မော်လီကျူး၊ အော်ဂနိဇမ်၊ တမ်းပလိတ်၊ စာမျက်နှာ။"],
-  ["Wireframe", "ဝိုင်ယာဖရိမ် မူကြမ်း", "Grey boxes. Structure only, no styling, meant to be argued about cheaply.", "မီးခိုးရောင် လေးထောင့်ကွက်များ။ ဖွဲ့စည်းပုံ သက်သက်သာဖြစ်ပြီး အလှဆင်မှုမပါဘဲ ကုန်ကျစရိတ်နည်းနည်းဖြင့် အငြင်းပွား ပြင်ဆင်ရန် ဖန်တီးထားခြင်း ဖြစ်သည်။"],
-  ["Mockup", "မော့ခ်အပ် နမူနာပုံ", "The wireframe with real colour, type and images. Looks finished, does nothing.", "ဝိုင်ယာဖရိမ်ကို တကယ့် အရောင်၊ ဖောင့်နှင့် ဓာတ်ပုံများဖြင့် ဖြည့်စွက်ထားခြင်း။ ပြီးစီးနေပုံရသော်လည်း နှိပ်၍မရသေးပေ။"],
-  ["Prototype", "စမ်းသပ်ပုံစံ (Prototype)", "The mockup wired up so it can be clicked through and tested.", "မော့ခ်အပ်ကို အပြန်အလှန် နှိပ်ကြည့်၍ ရအောင် ချိတ်ဆက်ထားခြင်းဖြစ်ပြီး လက်တွေ့ စမ်းသပ်နိုင်သည်။"],
-  ["Responsive design", "မျက်နှာပြင်လိုက် တုံ့ပြန်ပုံစံ", "One layout that reflows to fit any screen, rather than separate designs per device.", "စက်ပစ္စည်းတစ်ခုစီအတွက် ဒီဇိုင်းသီးသန့် မဟုတ်ဘဲ မည်သည့် မျက်နှာပြင်နှင့်မဆို အလိုအလျောက် ကိုက်ညီအောင် ပြန်စီပေးသည့် Layout တစ်ခုတည်း ဖန်တီးခြင်း။"],
-  ["Accessible design", "အားလုံး အသုံးပြုနိုင်သော ဒီဇိုင်း", "Usable with low vision, colour blindness, a screen reader or keyboard only. Contrast is the first thing to check.", "အမြင်အာရုံ အားနည်းသူ၊ အရောင်မခွဲခြားနိုင်သူ၊ Screen reader သို့မဟုတ် ကီးဘုတ်တစ်ခုတည်း သုံးစွဲသူများပါ အဆင်ပြေစေရန် ဖန်တီးခြင်း။ Contrast အရောင်ကွဲပြားမှုကို ပထမဆုံး စစ်ဆေးရမည်။"]
-];
-
-export const VOCAB = [
-  ["hierarchy", "အဆင့်အတန်း စီစဉ်မှု (Hierarchy)", "What the eye reaches first, second, third.", "မျက်လုံးက မည်သည့်အရာကို ပထမ၊ ဒုတိယ၊ တတိယ အစဉ်လိုက် မြင်တွေ့မလဲ ဆိုသည့် စီစဉ်မှု။"],
-  ["contrast", "အရောင်ကွဲပြားမှု (Contrast)", "Difference that makes something readable or important.", "ဖတ်ရှုရ လွယ်ကူစေရန် သို့မဟုတ် အရေးကြီးကြောင်း ပေါ်လွင်စေရန် ကွဲပြားခြားနားစေခြင်း။"],
-  ["whitespace", "နေရာလွတ် (Whitespace)", "Empty room. Never wasted space.", "ဒီဇိုင်းကြားရှိ နေရာလွတ်။ အလဟဿ စွန့်ပစ်ထားသော နေရာမဟုတ်ပေ။"],
-  ["alignment", "အနားစွန်း ညှိယူမှု (Alignment)", "Shared invisible edges between elements.", "ဒီဇိုင်း အစိတ်အပိုင်းများအကြား တူညီသော မမြင်ရသည့် အနားစွန်းများ ညှိယူခြင်း။"],
-  ["proximity", "နီးကပ်မှု (Proximity)", "Things placed near each other read as related.", "အရာများကို နီးကပ်စွာ ထားရှိပါက ဆက်စပ်မှုရှိသည်ဟု မျက်လုံးက အလိုအလျောက် မှတ်ယူသည်။"],
-  ["repetition", "ထပ်မံသုံးစွဲမှု (Repetition)", "The same treatment reused until it feels like a system.", "တူညီသော ပုံစံကို ထပ်ခါထပ်ခါ သုံးစွဲခြင်းဖြင့် စနစ်တစ်ခုကဲ့သို့ ခံစားရစေခြင်း။"],
-  ["scale", "အချိုးအစား အရွယ်အစား (Scale)", "Relative size used to signal importance.", "အရေးကြီးမှုကို ပြသရန် အသုံးပြုသော နှိုင်းယှဉ် အချိုးအစား အရွယ်အစား။"],
-  ["rhythm", "စည်းချက် (Rhythm)", "Repeating spacing that gives a page a pulse.", "ထပ်မံပါဝင်သော အကွာအဝေးများက စာမျက်နှာကို စည်းချက်ညီသော သက်ဝင်လှုပ်ရှားမှု ပေးစွမ်းသည်။"],
-  ["grid", "ဂရစ် ကွက်စနစ် (Grid)", "The column structure everything snaps to.", "အရာအားလုံး နေရာကျနစွာ ကပ်ညှိရမည့် ကော်လံ ဖွဲ့စည်းပုံ။"],
-  ["balance", "ချိန်ခွင်လျှာ ညီမျှမှု (Balance)", "Visual weight spread evenly, or deliberately not.", "မြင်ကွင်း အလေးချိန်ကို ညီညာစွာ ထားရှိခြင်း သို့မဟုတ် တမင်တကာ မညီမညာ ထားရှိခြင်း။"],
-  ["affordance", "သုံးပုံပြ သဲလွန်စ (Affordance)", "A control that looks like what it does.", "မည်သို့ လုပ်ဆောင်သည်ကို ကြည့်ရုံမျှဖြင့် သိရှိနိုင်သော ခလုတ် သို့မဟုတ် ထိန်းချုပ်မှု။"],
-  ["gestalt", "အုပ်စုမြင်ခြင်း သဘောတရား (Gestalt)", "How the eye groups shapes into wholes automatically.", "မျက်လုံးက ပုံသဏ္ဌာန်များကို အလိုအလျောက် အုပ်စုဖွဲ့၍ ပေါင်းစည်းမြင်တွေ့သည့် သဘောတရား။"]
-];
-
 export const COLOR = [
   [
     "Complementary",
@@ -570,57 +542,6 @@ export const COLOR = [
     "အရောင် စိတ်ပညာ (Colour Psychology)",
     "Blue reads as trust, red as urgency, green as growth - real, but weaker than context and culture.",
     "အပြာရောင်ကို ယုံကြည်မှုဟု၊ အနီရောင်ကို အရေးပေါ်ဟု၊ အစိမ်းရောင်ကို ကြီးထွားမှုဟု ခံစားရတတ်သည် - အမှန်ဖြစ်သော်လည်း အခြေအနေနှင့် ယဉ်ကျေးမှုထက် အားနည်းသည်။"
-  ]
-];
-
-export const ALIGN = [
-  [
-    "Flush left, ragged right",
-    "ဘယ်ဘက်ညီ၊ ညာဘက်လွတ် (Flush Left)",
-    "Centred text works for a headline, never for a paragraph - the eye loses the edge it needs to return to.",
-    "ခေါင်းစဉ်အတွက် အလယ်ညှိ စာသား သုံးနိုင်သော်လည်း စာပိုဒ်တွင် မသုံးသင့်ပါ - မျက်လုံး ပြန်ရောက်ရမည့် အနားစွန်း ပျောက်သွားသည်။"
-  ],
-  [
-    "8px spacing grid",
-    "၈px အကွာအဝေး Grid",
-    "Every margin and padding a multiple of 8 (or 4) - it reads as intentional even when no one can say why.",
-    "Margin နှင့် Padding အားလုံးကို ၈ (သို့) ၄ ၏ အဆများဖြင့် ထားရှိပါ - အကြောင်းရင်း ရှင်းမပြနိုင်သော်လည်း တမင်ထားရှိသည်ဟု ခံစားရစေသည်။"
-  ],
-  [
-    "Optical over mathematical",
-    "မျက်စိအညှိသည် ဂဏန်းအညှိထက် အရေးကြီးသည်",
-    "A circle or triangle needs to sit slightly past the edge a square stops at, or it looks smaller.",
-    "စက်ဝိုင်း သို့မဟုတ် တြိဂံသည် လေးထောင့်ရပ်သော အနားစွန်းထက် အနည်းငယ် ကျော်၍ ထားမှသာ အရွယ်အစား တူညီပုံ ပေါ်လိမ့်မည်။"
-  ],
-  [
-    "Proximity over borders",
-    "ဘောင်ထက် နီးကပ်မှုကို သုံး",
-    "Related fields read as related when spaced closer together - reach for a border only after spacing fails.",
-    "ဆက်စပ်သော အကွက်များကို ပိုနီးကပ်အောင် ထားလိုက်လျှင် ဆက်စပ်မှု ပေါ်လွင်သည် - Border ကို အကွာအဝေးဖြင့် မအောင်မြင်မှသာ သုံးပါ။"
-  ],
-  [
-    "One primary action",
-    "အဓိက လုပ်ဆောင်ချက် တစ်ခုတည်း",
-    "If every button is emphasised, none of them are.",
-    "ခလုတ်တိုင်းကို အလေးပေးထားလျှင် ဘယ်ခလုတ်ကိုမှ အလေးမထားသလို ဖြစ်သွားသည်။"
-  ],
-  [
-    "Baseline grid",
-    "Baseline Grid အညှိ",
-    "Text across columns should land on the same horizontal lines, or the page feels unsteady.",
-    "ကော်လံများ တစ်လျှောက် စာသားများသည် အလျားလိုက်မျဉ်း တစ်ခုတည်းတွင် ကျရောက်မှသာ စာမျက်နှာ တည်ငြိမ်သည်ဟု ခံစားရမည်။"
-  ],
-  [
-    "44px touch targets",
-    "44px အနည်းဆုံး Touch Target",
-    "Anything tappable needs room for a fingertip, not a cursor.",
-    "နှိပ်နိုင်သော အရာတိုင်းသည် Cursor အတွက် မဟုတ်ဘဲ လက်ချောင်းထိပ်အတွက် နေရာ လိုအပ်သည်။"
-  ],
-  [
-    "F-pattern vs Z-pattern",
-    "F ပုံစံ vs Z ပုံစံ စကင်ဖတ်ခြင်း",
-    "Eye-tracking shows two dominant scan shapes - F for text-heavy pages, Z for simple landing pages.",
-    "မျက်လုံး Tracking လေ့လာမှုများအရ ပင်မ ဖတ်ရှုပုံစံ နှစ်မျိုးရှိသည် - စာများသော စာမျက်နှာအတွက် F ပုံစံ၊ ရိုးရှင်းသော Landing Page အတွက် Z ပုံစံ။"
   ]
 ];
 
@@ -1414,21 +1335,14 @@ export const UI = {
     lblTell: "How to spot it",
     lblWhere: "Where you see it",
     close: "Close",
-    method: "Method words",
-    methodP: "Often mixed in with the list above, but these are not looks at all - they describe how the work gets done.",
-    vocabH: "The vocabulary underneath",
-    vocabP: "Every style above is built from the same handful of ideas. When a layout feels wrong, one of these is usually the reason.",
     libH: "Component libraries",
     libP: "Nine places to borrow ready-made pieces from instead of building every button by hand - each with its own personality.",
     visit: "Visit",
     tabStyles: "Styles",
     tabColor: "Color",
-    tabPrinciples: "Principles",
     tabResources: "Resources",
     colorH: "Colour theory",
     colorP: "The handful of relationships a colour wheel actually gives you - the rest is taste.",
-    alignH: "Layout & alignment",
-    alignP: "Practical placement rules, not definitions - reach for one of these when a layout looks right but somehow isn't.",
     tabCombos: "Combos",
     combosH: "Colour + font combinations",
     combosP: "Ready-made colour, type and platform pairings for real product types - a starting point, not a rule.",
@@ -1479,21 +1393,14 @@ export const UI = {
     lblTell: "မည်သို့ မှတ်မိနိုင်မည်နည်း",
     lblWhere: "မည်သည့်နေရာတွင် တွေ့ရသနည်း",
     close: "ပိတ်မည်",
-    method: "လုပ်ငန်းစဉ် ဝေါဟာရများ",
-    methodP: "အထက်ပါ စာရင်းနှင့် ရောနှောလေ့ရှိသော်လည်း ဒါများသည် အသွင်အပြင်များ မဟုတ်ကြပါ - အလုပ်ကို မည်သို့ လုပ်ဆောင်ရမည်ဆိုသည်ကို ဖော်ပြခြင်း ဖြစ်ပါသည်။",
-    vocabH: "အခြေခံ ဒီဇိုင်း ဝေါဟာရများ",
-    vocabP: "အထက်ပါ စတိုင်အားလုံးကို ဒီအခြေခံ သဘောတရား အနည်းငယ်မှပင် တည်ဆောက်ထားခြင်း ဖြစ်သည်။ Layout တစ်ခု လွဲမှားနေသည်ဟု ခံစားရပါက ဒီအချက်များထဲမှ တစ်ခုခု လွဲနေခြင်း ကြောင့်ဖြစ်သည်။",
     libH: "Component Library များ",
     libP: "ခလုတ်တစ်ခုစီကို ကိုယ်တိုင် ပြုလုပ်နေမည့်အစား အသင့်ပြုလုပ်ထားသော အပိုင်းများကို ငှားရမ်းသုံးစွဲနိုင်သည့် နေရာ ၉ ခု - တစ်ခုစီတွင် သီးသန့် ပင်ကိုယ်ဟန် ရှိကြသည်။",
     visit: "ဝင်ရောက်ကြည့်ရှုရန်",
     tabStyles: "ပုံစံများ",
     tabColor: "အရောင်",
-    tabPrinciples: "အခြေခံမူများ",
     tabResources: "အရင်းအမြစ်များ",
     colorH: "အရောင် သီအိုရီ",
     colorP: "အရောင်စက်ဝိုင်း တစ်ခုက အမှန်တကယ် ပေးနိုင်သော ဆက်စပ်မှု အနည်းငယ် - ကျန်တာမှာ ကိုယ်ပိုင် အကြိုက်သာ ဖြစ်သည်။",
-    alignH: "အပြင်အဆင် နှင့် အညှိထားမှု",
-    alignP: "အဓိပ္ပာယ်ဖွင့်ဆိုချက်များ မဟုတ်ဘဲ လက်တွေ့ သုံးနိုင်သော နေရာချထားမှု စည်းမျဉ်းများ - Layout တစ်ခု မှန်ပုံပေါ်သော်လည်း တစ်ခုခု မှားနေသည်ဟု ခံစားရပါက ဒါများကို သုံးကြည့်ပါ။",
     tabCombos: "ပေါင်းစပ်မှုများ",
     combosH: "အရောင် + ဖောင့် ပေါင်းစပ်မှုများ",
     combosP: "လက်တွေ့ ထုတ်ကုန်အမျိုးအစားများအတွက် အသင့်ပြင်ဆင်ထားသော အရောင်၊ ဖောင့်နှင့် ပလက်ဖောင်း ပေါင်းစပ်မှုများ - စည်းမျဉ်း မဟုတ်ဘဲ စတင်ရန် အစချက်တစ်ခုသာ ဖြစ်သည်။",
