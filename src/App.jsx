@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { STYLES, GROUPS, RAIL, METHOD, VOCAB, COLOR, ALIGN, COMBOS, LIBRARIES, EFFECTS, FX_GROUPS, COMPONENTS, COMP_GROUPS, UI } from "./data/content.js";
 import Topbar from "./components/Topbar.jsx";
 import Masthead from "./components/Masthead.jsx";
-import Tabs from "./components/Tabs.jsx";
 import ComboPreview from "./components/ComboPreview.jsx";
 import EffectPreview from "./components/EffectPreview.jsx";
 import ComponentPreview from "./components/ComponentPreview.jsx";
@@ -12,6 +11,7 @@ import StyleCard from "./components/StyleCard.jsx";
 import DetailSheet from "./components/DetailSheet.jsx";
 import Rail from "./components/Rail.jsx";
 import ReactBitsDemos from "./components/ReactBitsDemos.jsx";
+import ContactSection from "./components/ContactSection.jsx";
 
 const pad = (n) => String(n).padStart(2, "0");
 const languageStorageKey = "rkydesign-language";
@@ -60,10 +60,16 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto max-w-[1220px] px-5 pb-20 sm:px-8">
-      <Topbar lang={lang} setLang={setLang}>
-        <Tabs tabs={TABS} active={tab} onChange={setTab} onActivate={showSection} lang={lang} />
-      </Topbar>
+    <div id="page-top" className="mx-auto max-w-[1220px] px-5 pb-20 sm:px-8">
+      <Topbar
+        lang={lang}
+        setLang={setLang}
+        contactLabel={t.contactMe}
+        tabs={TABS}
+        active={tab}
+        onChange={setTab}
+        onActivate={showSection}
+      />
       <Masthead
         t={t}
         lang={lang}
@@ -324,15 +330,10 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="mt-16 border-t border-rule pt-7">
-        <div className="flex flex-wrap items-start justify-between gap-7">
-          <p
-            className={`m-0 max-w-[56ch] text-[14px] text-ink-2 [&_b]:font-semibold [&_b]:text-ink ${my ? "my" : ""}`}
-            dangerouslySetInnerHTML={{ __html: t.closer }}
-          />
-        </div>
+      <footer className="mt-16 border-t border-rule pt-10 sm:pt-14">
+        <ContactSection t={t} lang={lang} />
 
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5">
           <span className="font-mono text-[13px] font-semibold tracking-[.2em] text-ink uppercase">
             rkydev
           </span>

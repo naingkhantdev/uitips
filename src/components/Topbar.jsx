@@ -1,5 +1,8 @@
+import { useEffect, useRef, useState } from "react";
 import MetallicPaint from "./react-bits/MetallicPaint.jsx";
+import { Close, Mail, Menu } from "@builderstack/react";
 import logo from "./swatchbook-logo.svg";
+import Tabs from "./Tabs.jsx";
 
 const BRAND_NAME = "RkyDesign";
 const BRAND_WORDS = [BRAND_NAME];
@@ -9,10 +12,47 @@ const [vaporModule] = Object.values(
 );
 const VaporType = vaporModule?.VaporType ?? vaporModule?.default;
 
-export default function Topbar({ lang, setLang, children }) {
+export default function Topbar({ lang, setLang, contactLabel, tabs, active, onChange, onActivate }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const my = lang === "my";
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const header = headerRef.current;
+    header.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
+
+    function closeOutside(event) {
+      if (!header.contains(event.target)) setMenuOpen(false);
+    }
+
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    const desktop = window.matchMedia("(min-width: 1180px)");
+    function closeOnDesktop(event) {
+      if (event.matches) setMenuOpen(false);
+    }
+
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", handleEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", handleEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [menuOpen]);
+
   return (
-    <div className="topbar">
-      <div className="site-mark">
+    <header ref={headerRef} className="topbar" data-menu-open={menuOpen}>
+      <a href="#page-top" className="site-mark" aria-label={BRAND_NAME} onClick={() => setMenuOpen(false)}>
         <div className="site-logo" aria-hidden="true">
           <img className="site-logo-fallback" src={logo} alt="" width="32" height="32" />
           <MetallicPaint
@@ -48,24 +88,53 @@ export default function Topbar({ lang, setLang, children }) {
         ) : (
           <span>{BRAND_NAME}</span>
         )}
+      </a>
+
+      <div id="site-nav-panel" className="topbar-navigation">
+        <Tabs
+          tabs={tabs}
+          active={active}
+          onChange={onChange}
+          onActivate={(id) => {
+            setMenuOpen(false);
+            onActivate(id, { focusPanel: menuOpen });
+          }}
+          lang={lang}
+        />
       </div>
 
-      {children}
-
-      <div className="language-switch" role="group" aria-label={lang === "my" ? "ဘာသာစကား" : "Language"}>
-        {[["en", "English"], ["my", "မြန်မာ"]].map(([code, label]) => (
-          <button
-            key={code}
-            type="button"
-            lang={code}
-            className={code === "my" ? "my" : ""}
-            aria-pressed={lang === code}
-            onClick={() => setLang(code)}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="topbar-actions">
+        <div className="language-switch" role="group" aria-label={my ? "ဘာသာစကား" : "Language"}>
+          {[["en", "EN", "English"], ["my", "မြန်မာ", "မြန်မာ"]].map(([code, label, accessibleLabel]) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              className={code === "my" ? "my" : ""}
+              aria-label={accessibleLabel}
+              aria-pressed={lang === code}
+              onClick={() => setLang(code)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <a className={`topbar-contact ${my ? "my" : ""}`} href="#contact" aria-label={contactLabel} onClick={() => setMenuOpen(false)}>
+          <Mail size={19} variant="linear" />
+          <span>{contactLabel}</span>
+        </a>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          className="topbar-menu"
+          aria-label={my ? (menuOpen ? "မီနူးပိတ်ရန်" : "မီနူးဖွင့်ရန်") : (menuOpen ? "Close menu" : "Open menu")}
+          aria-expanded={menuOpen}
+          aria-controls="site-nav-panel"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <Close size={22} variant="linear" /> : <Menu size={22} variant="linear" />}
+        </button>
       </div>
-    </div>
+    </header>
   );
 }
